@@ -1,0 +1,47 @@
+class Player:
+    def __init__(self, name, jersey, goals):
+        self.name = name
+        self.jersey = jersey
+        self.goals = goals
+
+        if goals >= 50:
+            self.category = "Star Player"
+        elif goals >= 20:
+            self.category = "Regular Player"
+        else:
+            self.category = "Beginner"
+
+    def __str__(self):
+        return f"Name: {self.name}, Jersey: {self.jersey}, Goals: {self.goals}, Category: {self.category}"
+
+    def display(self):
+        print(self)
+
+
+class Club:
+    def __init__(self):
+        self.players = []
+
+    def add_player(self, player):
+        self.players.append(player)
+
+    def display_players(self):
+        for player in self.players:
+            player.display()
+
+
+club = Club()
+
+n = int(input("Enter number of players: "))
+
+for i in range(n):
+    print("\nEnter Player Details")
+    name = input("Player Name: ")
+    jersey = int(input("Jersey Number: "))
+    goals = int(input("Total Goals: "))
+
+    p = Player(name, jersey, goals)
+    club.add_player(p)
+
+print("\nFootball Club Player Records")
+club.display_players()
